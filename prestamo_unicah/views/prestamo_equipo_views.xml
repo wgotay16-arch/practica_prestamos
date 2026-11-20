@@ -28,6 +28,7 @@
                             <field name="categoria"/>
                             <field name="estado"/>
                             <field name="active"/>
+                            <field name="veces_prestado" readonly="1"/>
                         </group>
                     </group>
                     <field name="notas" placeholder="Accesorios, estado físico..."/>
@@ -46,6 +47,7 @@
                         <div class="fw-bold"><field name="name"/></div>
                         <div><field name="codigo"/></div>
                         <div><field name="categoria"/></div>
+                        <div>Veces prestado: <field name="veces_prestado"/></div>
                     </t>
                 </templates>
             </kanban>

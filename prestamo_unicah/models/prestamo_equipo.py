@@ -26,3 +26,15 @@ class PrestamoEquipo(models.Model):
     )
     notas = fields.Text(string="Notas")
     active = fields.Boolean(string="Activo", default=True)
+
+    veces_prestado = fields.Integer(
+        string="Veces prestado", compute="_compute_veces_prestado",
+    )
+
+    def _compute_veces_prestado(self):
+        linea_model = self.env["prestamo.linea"]
+        for equipo in self:
+            # Se cuentan los préstamos en los que aparece, incluidos borradores.
+            equipo.veces_prestado = linea_model.search_count(
+                [("equipo_id", "=", equipo.id)]
+            )
