@@ -12,3 +12,7 @@ Desarrollar el módulo `prestamo_unicah` para registrar equipos, préstamos y de
 ### Paso 1. Catálogo de equipos
 1. **¿Qué pasa al desmarcar Activo?** El equipo se archiva y deja de aparecer en las búsquedas habituales. Es preferible a borrarlo porque conserva el registro y su historial.
 2. **¿Para qué sirve `copy=False` en `codigo`?** Evita duplicar automáticamente el código de inventario cuando se copia un equipo. El nuevo equipo debe recibir su propio código.
+
+### Paso 2. Registro de préstamos
+1. **`_name` y `_inherit`:** `_name` crea el modelo nuevo `prestamo.prestamo`; `_inherit = ["mail.thread"]` le añade las funciones de mensajería e historial.
+2. **`tracking=True`:** registra automáticamente los cambios del campo `state` en el chatter del préstamo.
