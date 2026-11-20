@@ -28,3 +28,7 @@ Desarrollar el módulo `prestamo_unicah` para registrar equipos, préstamos y de
 ### Paso 5. Reglas del préstamo
 1. **¿Por qué hace falta validar la disponibilidad?** El dominio de `equipo_id` solo filtra las opciones al elegir. El estado del equipo puede cambiar antes de confirmar el préstamo, así que se comprueba de nuevo al pulsar **Prestar**.
 2. **¿Cuándo se ejecutan?** `@api.constrains` valida al crear o modificar los campos indicados. La validación de `action_prestar` ocurre cuando se ejecuta el botón (o se llama al método), justo antes de entregar los equipos.
+
+### Paso 6. Contacto, kanban y búsqueda
+1. **¿Qué ocurre al arrastrar una tarjeta?** El kanban cambia el valor `estado` del equipo y lo mueve a la columna correspondiente. Ese movimiento **no equivale a confirmar un préstamo**; modificar estados a mano puede generar incoherencias con los préstamos.
+2. **¿`prestamo_ids` crea una columna nueva en contactos?** No. El `One2many` es una relación inversa basada en `partner_id` de `prestamo.prestamo`; las filas se almacenan en la tabla de préstamos.
