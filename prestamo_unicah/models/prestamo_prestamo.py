@@ -114,3 +114,12 @@ class PrestamoPrestamo(models.Model):
                 raise ValidationError(
                     "Un equipo no puede aparecer dos veces en el mismo préstamo."
                 )
+
+    def action_marcar_atrasado(self):
+        for prestamo in self:
+            if prestamo.state != "prestado":
+                raise UserError("Solo se puede marcar atrasado un préstamo activo.")
+            if prestamo.fecha_devolucion >= fields.Date.context_today(self):
+                raise UserError("Este préstamo todavía no está atrasado.")
+            prestamo.state = "atrasado"
+            prestamo.message_post(body="Se marcó el préstamo como atrasado.")
