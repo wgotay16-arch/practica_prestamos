@@ -16,3 +16,7 @@ Desarrollar el módulo `prestamo_unicah` para registrar equipos, préstamos y de
 ### Paso 2. Registro de préstamos
 1. **`_name` y `_inherit`:** `_name` crea el modelo nuevo `prestamo.prestamo`; `_inherit = ["mail.thread"]` le añade las funciones de mensajería e historial.
 2. **`tracking=True`:** registra automáticamente los cambios del campo `state` en el chatter del préstamo.
+
+### Paso 3. Equipos del préstamo
+1. **Parámetros de `One2many`:** `"prestamo.linea"` es el modelo de las filas y `"prestamo_id"` es el campo inverso que vincula cada fila con su préstamo.
+2. **Al borrar el préstamo:** sus líneas se eliminan automáticamente por `ondelete="cascade"` en `prestamo_id`. Los registros de equipos siguen existiendo.
