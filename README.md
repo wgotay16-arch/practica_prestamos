@@ -24,3 +24,7 @@ Desarrollar el módulo `prestamo_unicah` para registrar equipos, préstamos y de
 ### Paso 4. Flujo de estados
 1. **¿Por qué validar estado otra vez?** Porque ocultar botones solo controla la interfaz. El método debe impedir acciones no válidas aunque se invoquen desde una API o una llamada directa.
 2. **`linea_ids.equipo_id.write(...)`:** reúne los equipos de todas las líneas y actualiza su estado de una vez. Odoo opera sobre conjuntos de registros, por eso no se necesita un `for` por equipo.
+
+### Paso 5. Reglas del préstamo
+1. **¿Por qué hace falta validar la disponibilidad?** El dominio de `equipo_id` solo filtra las opciones al elegir. El estado del equipo puede cambiar antes de confirmar el préstamo, así que se comprueba de nuevo al pulsar **Prestar**.
+2. **¿Cuándo se ejecutan?** `@api.constrains` valida al crear o modificar los campos indicados. La validación de `action_prestar` ocurre cuando se ejecuta el botón (o se llama al método), justo antes de entregar los equipos.
