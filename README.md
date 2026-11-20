@@ -32,3 +32,14 @@ Desarrollar el módulo `prestamo_unicah` para registrar equipos, préstamos y de
 ### Paso 6. Contacto, kanban y búsqueda
 1. **¿Qué ocurre al arrastrar una tarjeta?** El kanban cambia el valor `estado` del equipo y lo mueve a la columna correspondiente. Ese movimiento **no equivale a confirmar un préstamo**; modificar estados a mano puede generar incoherencias con los préstamos.
 2. **¿`prestamo_ids` crea una columna nueva en contactos?** No. El `One2many` es una relación inversa basada en `partner_id` de `prestamo.prestamo`; las filas se almacenan en la tabla de préstamos.
+
+## Retos opcionales incluidos
+1. Botón **Marcar atrasado** con validación de fecha y mensaje en el chatter.
+2. Filas atrasadas en rojo y devueltas en gris.
+3. Contador de las líneas de préstamo que incluyen a cada equipo (incluye borradores).
+4. Botones **Enviar a mantenimiento** y **Marcar disponible**.
+
+## Instalación y pruebas
+Consulte [`GUIA_INSTALACION_DOCKER.md`](GUIA_INSTALACION_DOCKER.md) y marque las pruebas en [`PRUEBAS_PENDIENTES.md`](PRUEBAS_PENDIENTES.md) después de ejecutarlas en Odoo.
+
+El código se preparó según la práctica; las pruebas en un Odoo real y la creación del repositorio público están pendientes de su ejecución.
