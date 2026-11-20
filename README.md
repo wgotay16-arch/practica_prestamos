@@ -20,3 +20,7 @@ Desarrollar el módulo `prestamo_unicah` para registrar equipos, préstamos y de
 ### Paso 3. Equipos del préstamo
 1. **Parámetros de `One2many`:** `"prestamo.linea"` es el modelo de las filas y `"prestamo_id"` es el campo inverso que vincula cada fila con su préstamo.
 2. **Al borrar el préstamo:** sus líneas se eliminan automáticamente por `ondelete="cascade"` en `prestamo_id`. Los registros de equipos siguen existiendo.
+
+### Paso 4. Flujo de estados
+1. **¿Por qué validar estado otra vez?** Porque ocultar botones solo controla la interfaz. El método debe impedir acciones no válidas aunque se invoquen desde una API o una llamada directa.
+2. **`linea_ids.equipo_id.write(...)`:** reúne los equipos de todas las líneas y actualiza su estado de una vez. Odoo opera sobre conjuntos de registros, por eso no se necesita un `for` por equipo.
