@@ -1,7 +1,7 @@
 # Práctica: Préstamo de equipo en Odoo 20.0
 
-**Estudiante:** Jose Roberto Funez Cruz  
-**Número de cuenta:** 1709200400244  
+**Estudiante:** Wilmer Gotay  
+**Número de cuenta:** 0201200500540
 **Asignatura:** Programación de Negocios · UNICAH
 
 ## Objetivo
